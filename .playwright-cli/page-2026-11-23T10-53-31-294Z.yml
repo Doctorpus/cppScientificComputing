@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#view"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Home — Scientific Computing in C++" [ref=e5] [cursor=pointer]:
+        - /url: "#/home"
+        - generic [aria-hidden] [ref=e6]: Σ
+        - generic [ref=e7]: SciCompC++
+      - navigation "Primary" [ref=e8]:
+        - link "Curriculum" [ref=e9] [cursor=pointer]:
+          - /url: "#/home"
+        - link "Stages" [ref=e10] [cursor=pointer]:
+          - /url: "#/home"
+        - link "Beyond" [ref=e11] [cursor=pointer]:
+          - /url: "#/beyond"
+      - search [ref=e12]:
+        - searchbox "Search curriculum" [ref=e15]
+      - generic "Units completed" [ref=e16]: 0/27
+  - main [ref=e21]
+  - contentinfo [ref=e22]:
+    - generic [ref=e23]:
+      - paragraph [ref=e24]:
+        - strong [ref=e25]: SciCompC++
+        - text: — Scientific Computing in C++, learned by building. 27 projects · 11 stages · Quant Finance & AI applications.
+      - paragraph [ref=e26]: Built as a zero-dependency static site · works offline · 27 projects · 11 stages · course content references MIT 18.330/18.335J/18.336, Stanford CME 206, CMU 15-418, Trefethen & Bau, and Numerical Recipes.

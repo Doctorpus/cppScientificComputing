@@ -1,0 +1,319 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#view"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Home — Scientific Computing in C++" [ref=e5] [cursor=pointer]:
+        - /url: "#/home"
+        - generic [aria-hidden] [ref=e6]: Σ
+        - generic [ref=e7]: SciCompC++
+      - navigation "Primary" [ref=e8]:
+        - link "Curriculum" [ref=e9] [cursor=pointer]:
+          - /url: "#/home"
+        - link "Stages" [ref=e10] [cursor=pointer]:
+          - /url: "#/home"
+      - search [ref=e11]:
+        - searchbox "Search curriculum" [ref=e14]
+      - generic "Units completed" [ref=e15]: 0/27
+  - main [ref=e20]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - paragraph [ref=e24]: Self-paced · Problem-based · 27 buildable projects
+        - heading "Scientific Computing in C++" [level=1] [ref=e25]
+        - paragraph [ref=e26]: "Master numerical methods the way quantitative researchers and ML engineers actually use them — by building working systems. Every project ships with a real engineering problem: pricing options, denoising market signals, training neural nets, and squeezing performance out of hardware."
+        - generic [ref=e27]:
+          - link "Start Project 01 →" [ref=e28] [cursor=pointer]:
+            - /url: "#/unit/01-float-error"
+          - link "Browse the 11 stages" [ref=e29] [cursor=pointer]:
+            - /url: "#stages"
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]: "27"
+            - generic [ref=e33]: projects
+          - generic [ref=e34]:
+            - generic [ref=e35]: "11"
+            - generic [ref=e36]: stages
+          - generic [ref=e37]:
+            - generic [ref=e38]: 61h
+            - generic [ref=e39]: focused work
+          - generic [ref=e40]:
+            - generic [ref=e41]: "0"
+            - generic [ref=e42]: dependencies
+        - generic [ref=e43]:
+          - generic [ref=e44]: Quant Finance
+          - generic [ref=e45]: Machine Learning
+          - generic [ref=e46]: High Performance
+      - generic [ref=e51]:
+        - text: 0%
+        - generic [ref=e52]: complete
+    - generic [ref=e53]:
+      - heading "The curriculum" [level=2] [ref=e54]
+      - generic [ref=e55]:
+        - article [ref=e56]:
+          - generic [ref=e57]:
+            - generic [aria-hidden] [ref=e58]: ∑
+            - generic [ref=e59]:
+              - heading "Stage 1 · Numerical Foundations" [level=3] [ref=e60]
+              - paragraph [ref=e61]: How computers betray mathematics — and how to fight back.
+            - generic [ref=e62]: 0/2
+          - generic [ref=e63]:
+            - link "01 Floating-Point Arithmetic & Error Analysis Finance" [ref=e64] [cursor=pointer]:
+              - /url: "#/unit/01-float-error"
+              - generic [ref=e65]: "01"
+              - generic [ref=e66]: Floating-Point Arithmetic & Error Analysis
+              - generic [ref=e67]: Finance
+            - link "02 Root Finding & Implied Volatility Finance" [ref=e69] [cursor=pointer]:
+              - /url: "#/unit/02-root-finding"
+              - generic [ref=e70]: "02"
+              - generic [ref=e71]: Root Finding & Implied Volatility
+              - generic [ref=e72]: Finance
+        - article [ref=e74]:
+          - generic [ref=e75]:
+            - generic [aria-hidden] [ref=e76]: λ
+            - generic [ref=e77]:
+              - heading "Stage 2 · Linear Algebra Core" [level=3] [ref=e78]
+              - paragraph [ref=e79]: The engine room of quant finance and machine learning.
+            - generic [ref=e80]: 0/2
+          - generic [ref=e81]:
+            - link "03 Dense Linear Solvers & Cache-Blocked GEMM Finance AI" [ref=e82] [cursor=pointer]:
+              - /url: "#/unit/03-dense-solvers"
+              - generic [ref=e83]: "03"
+              - generic [ref=e84]: Dense Linear Solvers & Cache-Blocked GEMM
+              - generic [ref=e85]:
+                - generic [ref=e86]: Finance
+                - generic [ref=e87]: AI
+            - link "04 Eigenvalues, SVD & PCA AI" [ref=e88] [cursor=pointer]:
+              - /url: "#/unit/04-eig-svd-pca"
+              - generic [ref=e89]: "04"
+              - generic [ref=e90]: Eigenvalues, SVD & PCA
+              - generic [ref=e91]: AI
+        - article [ref=e93]:
+          - generic [ref=e94]:
+            - generic [aria-hidden] [ref=e95]: ∫
+            - generic [ref=e96]:
+              - heading "Stage 3 · Data & Simulation" [level=3] [ref=e97]
+              - paragraph [ref=e98]: From scattered points to priced derivatives.
+            - generic [ref=e99]: 0/2
+          - generic [ref=e100]:
+            - link "05 Interpolation, Splines & the Yield Curve Finance" [ref=e101] [cursor=pointer]:
+              - /url: "#/unit/05-interpolation"
+              - generic [ref=e102]: "05"
+              - generic [ref=e103]: Interpolation, Splines & the Yield Curve
+              - generic [ref=e104]: Finance
+            - link "06 Quadrature & Monte Carlo Option Pricing Finance" [ref=e106] [cursor=pointer]:
+              - /url: "#/unit/06-quadrature-mc"
+              - generic [ref=e107]: "06"
+              - generic [ref=e108]: Quadrature & Monte Carlo Option Pricing
+              - generic [ref=e109]: Finance
+        - article [ref=e111]:
+          - generic [ref=e112]:
+            - generic [aria-hidden] [ref=e113]: ∂
+            - generic [ref=e114]:
+              - heading "Stage 4 · Dynamics & Stochastic" [level=3] [ref=e115]
+              - paragraph [ref=e116]: Deterministic motion and random walks of markets.
+            - generic [ref=e117]: 0/2
+          - generic [ref=e118]:
+            - link "07 ODE Initial Value Problems Finance" [ref=e119] [cursor=pointer]:
+              - /url: "#/unit/07-ode-ivp"
+              - generic [ref=e120]: "07"
+              - generic [ref=e121]: ODE Initial Value Problems
+              - generic [ref=e122]: Finance
+            - link "08 Stochastic Simulation & Option Pricing Finance" [ref=e124] [cursor=pointer]:
+              - /url: "#/unit/08-stochastic-pricing"
+              - generic [ref=e125]: "08"
+              - generic [ref=e126]: Stochastic Simulation & Option Pricing
+              - generic [ref=e127]: Finance
+        - article [ref=e129]:
+          - generic [ref=e130]:
+            - generic [aria-hidden] [ref=e131]: ∇
+            - generic [ref=e132]:
+              - heading "Stage 5 · Signals & Machine Learning" [level=3] [ref=e133]
+              - paragraph [ref=e134]: Learn the frequency domain, then learn to learn.
+            - generic [ref=e135]: 0/3
+          - generic [ref=e136]:
+            - link "09 FFT & Spectral Analysis Finance" [ref=e137] [cursor=pointer]:
+              - /url: "#/unit/09-fft"
+              - generic [ref=e138]: "09"
+              - generic [ref=e139]: FFT & Spectral Analysis
+              - generic [ref=e140]: Finance
+            - link "10 Optimization for Machine Learning AI" [ref=e142] [cursor=pointer]:
+              - /url: "#/unit/10-ml-optimization"
+              - generic [ref=e143]: "10"
+              - generic [ref=e144]: Optimization for Machine Learning
+              - generic [ref=e145]: AI
+            - link "11 Neural Networks from Scratch in C++ AI" [ref=e147] [cursor=pointer]:
+              - /url: "#/unit/11-neural-nets"
+              - generic [ref=e148]: "11"
+              - generic [ref=e149]: Neural Networks from Scratch in C++
+              - generic [ref=e150]: AI
+        - article [ref=e152]:
+          - generic [ref=e153]:
+            - generic [aria-hidden] [ref=e154]: Φ
+            - generic [ref=e155]:
+              - heading "Stage 6 · PDE & Quant Pricing" [level=3] [ref=e156]
+              - paragraph [ref=e157]: Solve the Black–Scholes equation like an HPC problem.
+            - generic [ref=e158]: 0/1
+          - link "12 PDEs & the Black–Scholes Pricing Engine Finance" [ref=e160] [cursor=pointer]:
+            - /url: "#/unit/12-pde-fdm"
+            - generic [ref=e161]: "12"
+            - generic [ref=e162]: PDEs & the Black–Scholes Pricing Engine
+            - generic [ref=e163]: Finance
+        - article [ref=e165]:
+          - generic [ref=e166]:
+            - generic [aria-hidden] [ref=e167]: ⌗
+            - generic [ref=e168]:
+              - heading "Stage 7 · Parallel & HPC Capstone" [level=3] [ref=e169]
+              - paragraph [ref=e170]: Make everything you built run 100× faster.
+            - generic [ref=e171]: 0/2
+          - generic [ref=e172]:
+            - 'link "13 Parallel Computing: OpenMP & SIMD Finance AI" [ref=e173] [cursor=pointer]':
+              - /url: "#/unit/13-parallel"
+              - generic [ref=e174]: "13"
+              - generic [ref=e175]: "Parallel Computing: OpenMP & SIMD"
+              - generic [ref=e176]:
+                - generic [ref=e177]: Finance
+                - generic [ref=e178]: AI
+            - 'link "14 HPC Capstone: Sparse Solvers & Parallel Pricing Finance AI" [ref=e179] [cursor=pointer]':
+              - /url: "#/unit/14-hpc-capstone"
+              - generic [ref=e180]: "14"
+              - generic [ref=e181]: "HPC Capstone: Sparse Solvers & Parallel Pricing"
+              - generic [ref=e182]:
+                - generic [ref=e183]: Finance
+                - generic [ref=e184]: AI
+        - article [ref=e185]:
+          - generic [ref=e186]:
+            - generic [aria-hidden] [ref=e187]: Ψ
+            - generic [ref=e188]:
+              - heading "Stage 8 · Expert Capstone" [level=3] [ref=e189]
+              - paragraph [ref=e190]: Assemble everything into the pricing library a desk would run.
+            - generic [ref=e191]: 0/1
+          - 'link "15 Expert Capstone: A Stochastic-Volatility Pricing Library Finance AI" [ref=e193] [cursor=pointer]':
+            - /url: "#/unit/15-expert-pricing-library"
+            - generic [ref=e194]: "15"
+            - generic [ref=e195]: "Expert Capstone: A Stochastic-Volatility Pricing Library"
+            - generic [ref=e196]:
+              - generic [ref=e197]: Finance
+              - generic [ref=e198]: AI
+        - article [ref=e199]:
+          - generic [ref=e200]:
+            - generic [aria-hidden] [ref=e201]: ∇
+            - generic [ref=e202]:
+              - heading "Stage 9 · Statistical Learning & Inference" [level=3] [ref=e203]
+              - paragraph [ref=e204]: Automatic differentiation, filtering, Bayes and QMC — the inference stack.
+            - generic [ref=e205]: 0/4
+          - generic [ref=e206]:
+            - 'link "16 Automatic Differentiation: Dual Numbers & Adjoints AI Finance" [ref=e207] [cursor=pointer]':
+              - /url: "#/unit/16-autodiff-adjoint"
+              - generic [ref=e208]: "16"
+              - generic [ref=e209]: "Automatic Differentiation: Dual Numbers & Adjoints"
+              - generic [ref=e210]:
+                - generic [ref=e211]: AI
+                - generic [ref=e212]: Finance
+            - 'link "17 State Estimation: Kalman Filters & Particle Filters Finance AI" [ref=e213] [cursor=pointer]':
+              - /url: "#/unit/17-kalman-particle"
+              - generic [ref=e214]: "17"
+              - generic [ref=e215]: "State Estimation: Kalman Filters & Particle Filters"
+              - generic [ref=e216]:
+                - generic [ref=e217]: Finance
+                - generic [ref=e218]: AI
+            - 'link "18 Bayesian Inference: MCMC, Gibbs & Hamiltonian Monte Carlo AI Finance" [ref=e219] [cursor=pointer]':
+              - /url: "#/unit/18-bayes-mcmc"
+              - generic [ref=e220]: "18"
+              - generic [ref=e221]: "Bayesian Inference: MCMC, Gibbs & Hamiltonian Monte Carlo"
+              - generic [ref=e222]:
+                - generic [ref=e223]: AI
+                - generic [ref=e224]: Finance
+            - link "19 Quasi-Monte Carlo & Variance Reduction Finance" [ref=e225] [cursor=pointer]:
+              - /url: "#/unit/19-qmc-variance-reduction"
+              - generic [ref=e226]: "19"
+              - generic [ref=e227]: Quasi-Monte Carlo & Variance Reduction
+              - generic [ref=e228]: Finance
+        - article [ref=e230]:
+          - generic [ref=e231]:
+            - generic [aria-hidden] [ref=e232]: ∮
+            - generic [ref=e233]:
+              - heading "Stage 10 · The Quant Research Desk" [level=3] [ref=e234]
+              - paragraph [ref=e235]: Curves, jumps, reinforcement learning, ADI-PDE and XVA — research put to work.
+            - generic [ref=e236]: 0/6
+          - generic [ref=e237]:
+            - link "20 Yield Curve Construction & Fixed Income Analytics Finance" [ref=e238] [cursor=pointer]:
+              - /url: "#/unit/20-curve-building"
+              - generic [ref=e239]: "20"
+              - generic [ref=e240]: Yield Curve Construction & Fixed Income Analytics
+              - generic [ref=e241]: Finance
+            - 'link "21 Jump-Diffusion Models: Merton, Kou & Bates Finance" [ref=e243] [cursor=pointer]':
+              - /url: "#/unit/21-jump-diffusion"
+              - generic [ref=e244]: "21"
+              - generic [ref=e245]: "Jump-Diffusion Models: Merton, Kou & Bates"
+              - generic [ref=e246]: Finance
+            - 'link "22 Reinforcement Learning: A Q-Learning Market Maker AI Finance" [ref=e248] [cursor=pointer]':
+              - /url: "#/unit/22-rl-market-making"
+              - generic [ref=e249]: "22"
+              - generic [ref=e250]: "Reinforcement Learning: A Q-Learning Market Maker"
+              - generic [ref=e251]:
+                - generic [ref=e252]: AI
+                - generic [ref=e253]: Finance
+            - 'link "23 Advanced PDE Solvers: ADI & Multigrid Finance" [ref=e254] [cursor=pointer]':
+              - /url: "#/unit/23-adi-multigrid"
+              - generic [ref=e255]: "23"
+              - generic [ref=e256]: "Advanced PDE Solvers: ADI & Multigrid"
+              - generic [ref=e257]: Finance
+            - 'link "24 Counterparty Risk: Exposure, CVA & Collateral Finance" [ref=e259] [cursor=pointer]':
+              - /url: "#/unit/24-xva-counterparty"
+              - generic [ref=e260]: "24"
+              - generic [ref=e261]: "Counterparty Risk: Exposure, CVA & Collateral"
+              - generic [ref=e262]: Finance
+            - 'link "25 Grand Capstone: The Research Desk, End to End Finance AI" [ref=e264] [cursor=pointer]':
+              - /url: "#/unit/25-grand-capstone"
+              - generic [ref=e265]: "25"
+              - generic [ref=e266]: "Grand Capstone: The Research Desk, End to End"
+              - generic [ref=e267]:
+                - generic [ref=e268]: Finance
+                - generic [ref=e269]: AI
+        - article [ref=e270]:
+          - generic [ref=e271]:
+            - generic [aria-hidden] [ref=e272]: ✓
+            - generic [ref=e273]:
+              - heading "Stage 11 · Verification & Debugging" [level=3] [ref=e274]
+              - paragraph [ref=e275]: Oracles, ULPs, property-based shrinking, NaN hunts — engineering trust in numbers.
+            - generic [ref=e276]: 0/2
+          - generic [ref=e277]:
+            - 'link "26 Verification & Debugging: Testing Numerical Software Core" [ref=e278] [cursor=pointer]':
+              - /url: "#/unit/26-verification-debugging"
+              - generic [ref=e279]: "26"
+              - generic [ref=e280]: "Verification & Debugging: Testing Numerical Software"
+              - generic [ref=e281]: Core
+            - 'link "27 Field Wisdom: What Textbooks Never Teach Core" [ref=e283] [cursor=pointer]':
+              - /url: "#/unit/27-field-wisdom"
+              - generic [ref=e284]: "27"
+              - generic [ref=e285]: "Field Wisdom: What Textbooks Never Teach"
+              - generic [ref=e286]: Core
+      - generic [ref=e288]:
+        - heading "How this course works" [level=2] [ref=e289]
+        - generic [ref=e290]:
+          - generic [ref=e291]:
+            - generic [ref=e292]: "01"
+            - text: Problem
+            - paragraph [ref=e293]: Each unit opens with a concrete engineering problem, not notation.
+          - generic [ref=e294]:
+            - generic [ref=e295]: "02"
+            - text: Theory
+            - paragraph [ref=e296]: The minimal mathematics, anchored to MIT / Stanford / CMU courses.
+          - generic [ref=e297]:
+            - generic [ref=e298]: "03"
+            - text: Build
+            - paragraph [ref=e299]: A complete CMake C++20 reference implementation you build and extend.
+          - generic [ref=e300]:
+            - generic [ref=e301]: "04"
+            - text: Visualize
+            - paragraph [ref=e302]: An interactive in-browser visualization of the algorithm at work.
+          - generic [ref=e303]:
+            - generic [ref=e304]: "05"
+            - text: Test yourself
+            - paragraph [ref=e305]: Exercises with folded solutions to prove you own the material.
+  - contentinfo [ref=e306]:
+    - generic [ref=e307]:
+      - paragraph [ref=e308]:
+        - strong [ref=e309]: SciCompC++
+        - text: — Scientific Computing in C++, learned by building. 27 projects · 11 stages · Quant Finance & AI applications.
+      - paragraph [ref=e310]: Built as a zero-dependency static site · works offline · 27 projects · 11 stages · course content references MIT 18.330/18.335J/18.336, Stanford CME 206, CMU 15-418, Trefethen & Bau, and Numerical Recipes.

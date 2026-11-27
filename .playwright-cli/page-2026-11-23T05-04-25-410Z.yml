@@ -1,0 +1,293 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#view"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Home — Scientific Computing in C++" [ref=e5] [cursor=pointer]:
+        - /url: "#/home"
+        - generic [aria-hidden] [ref=e6]: Σ
+        - generic [ref=e7]: SciCompC++
+      - navigation "Primary" [ref=e8]:
+        - link "Curriculum" [ref=e9] [cursor=pointer]:
+          - /url: "#/home"
+        - link "Stages" [ref=e10] [cursor=pointer]:
+          - /url: "#/home"
+      - search [ref=e11]:
+        - searchbox "Search curriculum" [ref=e14]
+      - generic "Units completed" [ref=e15]: 0/15
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - navigation "On this page" [ref=e22]:
+        - heading "On this page" [level=4] [ref=e23]
+        - link "1 · The Problem" [ref=e24] [cursor=pointer]:
+          - /url: "#problem"
+        - link "2 · Theory" [ref=e25] [cursor=pointer]:
+          - /url: "#theory"
+        - link "3 · Implementation — the library" [ref=e26] [cursor=pointer]:
+          - /url: "#impl"
+        - link "4 · Visualization — run the engine in your browser" [ref=e27] [cursor=pointer]:
+          - /url: "#viz"
+        - link "5 · Exercises" [ref=e28] [cursor=pointer]:
+          - /url: "#ex"
+        - link "6 · References" [ref=e29] [cursor=pointer]:
+          - /url: "#refs"
+      - article [ref=e30]:
+        - generic [ref=e31]:
+          - paragraph [ref=e32]:
+            - link "Curriculum" [ref=e33] [cursor=pointer]:
+              - /url: "#/home"
+            - text: /
+            - link "Stage 8 · Expert Capstone" [ref=e34] [cursor=pointer]:
+              - /url: "#stages"
+          - 'heading "Project 15 Expert Capstone: A Stochastic-Volatility Pricing Library" [level=1] [ref=e35]':
+            - generic [ref=e36]: Project 15
+            - text: "Expert Capstone: A Stochastic-Volatility Pricing Library"
+          - paragraph [ref=e37]: Heston Fourier pricing, Longstaff–Schwartz LSMC and Levenberg–Marquardt calibration — the three pillars of a real desk engine, composed into one library and defended against independent benchmarks.
+        - 'link "← Previous 14 · HPC Capstone: Sparse Solvers & Parallel Pricing" [ref=e39] [cursor=pointer]':
+          - /url: "#/unit/14-hpc-capstone"
+          - generic [ref=e40]: ← Previous
+          - generic [ref=e41]: "14 · HPC Capstone: Sparse Solvers & Parallel Pricing"
+        - generic [ref=e42]:
+          - heading "1 · The Problem" [level=2] [ref=e43]
+          - paragraph [ref=e44]: "Fourteen units built the components. This one asks the only question that matters at the end: can you assemble them into something a trading desk would actually run? Real markets do not obey Black–Scholes: implied volatility varies with strike (the volatility smile), options are exercised early, and the model must be re-fitted to quotes every morning. A desk pricing engine therefore needs three pillars — and all three are skills you have already built in isolation:"
+          - list [ref=e45]: Heston stochastic volatility priced by Fourier inversion of the characteristic function (Units 06 + 09);Longstaff–Schwartz LSMC for American options — regression-based optimal stopping (Units 08 + 10);Levenberg–Marquardt calibration of the model to market quotes (Units 02 + 10).
+          - paragraph [ref=e46]: "Your mission: build the library, calibrate it to a synthetic market smile, price an American put with it, and defend every number against an independent benchmark. This is the artifact that says expert — the same architecture described in Glasserman (2003) and run, with more bells, in production pricing systems."
+          - heading "2 · Theory" [level=2] [ref=e47]
+          - 'heading "2.1 Why Black–Scholes fails: the smile" [level=3] [ref=e48]'
+          - paragraph [ref=e49]: Take any liquid option chain, invert Black–Scholes strike by strike, and the implied volatility is not flat — equity index options show a pronounced skew (low strikes trade at higher IVs). A single σ cannot price the whole strip. The fix is not a better constant, but a model where volatility itself is random.
+          - figure [ref=e50]:
+            - generic [ref=e51]:
+              - text: C
+              - subscript [ref=e52]: BS
+              - text: (σ
+              - subscript [ref=e53]: imp
+              - text: (K)) = C
+              - subscript [ref=e54]: market
+              - text: (K) ⟹ σ
+              - subscript [ref=e55]: imp
+              - text: (K) varies with K
+            - generic [ref=e56]: "The smile is the market's fingerprint on the distribution of ln Sᵀ: skew = negative correlation between S and σ."
+          - heading "2.2 The Heston model" [level=3] [ref=e57]
+          - figure [ref=e58]:
+            - generic [ref=e59]:
+              - text: dS = (r − q) S dt + √v S dW
+              - subscript [ref=e60]: "1"
+              - text: dv = κ(θ − v) dt + σ √v dW
+              - subscript [ref=e61]: "2"
+              - text: ", E[dW"
+              - subscript [ref=e62]: "1"
+              - text: dW
+              - subscript [ref=e63]: "2"
+              - text: "] = ρ dt"
+            - generic [ref=e64]: "v is instantaneous variance: mean-reverting to θ at speed κ, with vol-of-vol σ and spot/vol correlation ρ. The Feller condition κθ ≥ σ²/2 keeps v positive; ρ controls the skew, σ the curvature."
+          - paragraph [ref=e65]: Heston (1993) prices these options semi-analytically — but the solution lives in the complex plane, and a naive implementation blows up for long maturities when the complex logarithm crosses its branch cut. The little trap reformulation (Albrecher et al. 2007) swaps the ratio g for its inverse and removes the discontinuity entirely. Spotting and fixing such branch issues is exactly what separates expert code from textbook code.
+          - heading "2.3 Fourier pricing — from CF to price" [level=3] [ref=e66]
+          - figure [ref=e67]:
+            - generic [ref=e68]:
+              - text: C = S₀ e
+              - superscript [ref=e69]: −qT
+              - text: P₁ − K e
+              - superscript [ref=e70]: −rT
+              - text: P₂, P
+              - subscript [ref=e71]: j
+              - text: = ½ + (1/π) ∫₀
+              - superscript [ref=e72]: ∞
+              - text: Re[ e
+              - superscript [ref=e73]: −iu lnK
+              - text: φ
+              - subscript [ref=e74]: j
+              - text: (u) / (iu) ] du
+            - generic [ref=e75]: "Gil-Pelaez inversion: φ₂ is the CF of ln Sᵀ; φ₁ = φ(u − i)/φ(−i) is the share-measure CF. The integrand decays fast (Lewis 2001), so composite Simpson on [0, 150] with ~20k points prices to sub-cent accuracy — Unit 06's quadrature, promoted to production."
+          - figure [ref=e76]:
+            - generic [ref=e77]:
+              - text: φ(u) = E[e
+              - superscript [ref=e78]: iu ln Sᵀ
+              - text: "], little trap: d = √(b² + σ²(iu + u²)), g = (b − d)/(b + d), b = κ − ρσiu"
+            - generic [ref=e79]: Every ingredient is closed form; the only numerics is one smooth integral. Desks price Europeans by CF and reserve Monte Carlo for path-dependent payoffs.
+          - 'heading "2.4 Longstaff–Schwartz: optimal stopping by regression" [level=3] [ref=e80]'
+          - paragraph [ref=e81]: "American options have no closed form. Simulate paths forward, then walk backwards in time: at each exercise date, regress the discounted future cashflows of the in-the-money paths on a small basis (1, x, x²) of the state. If realized intrinsic value beats the fitted continuation value, exercise. The regression is the machine — it is literally supervised learning of the stopping policy (Longstaff & Schwartz 2001)."
+          - figure [ref=e82]:
+            - generic [ref=e83]:
+              - text: cont(s) ≈ Σ
+              - subscript [ref=e84]: k
+              - text: c
+              - subscript [ref=e85]: k
+              - text: · basis
+              - subscript [ref=e86]: k
+              - text: (s), c = argmin Σ
+              - subscript [ref=e87]: i ∈ ITM
+              - text: ( y
+              - subscript [ref=e88]: i
+              - text: − Σ
+              - subscript [ref=e89]: k
+              - text: c
+              - subscript [ref=e90]: k
+              - text: basis
+              - subscript [ref=e91]: k
+              - text: (s
+              - subscript [ref=e92]: i
+              - text: ) )²
+            - generic [ref=e93]: "Two classic pitfalls: regress ITM paths only (OTM paths poison the fit near the boundary), and compare the intrinsic value against the discounted continuation of the cashflow you would give up by exercising."
+          - heading "2.5 Calibration as nonlinear least squares" [level=3] [ref=e94]
+          - figure [ref=e95]:
+            - generic [ref=e96]:
+              - text: SSE(x) = Σ
+              - subscript [ref=e97]: i
+              - text: ( σ
+              - subscript [ref=e98]: model
+              - text: (K
+              - subscript [ref=e99]: i
+              - text: ; x) − σ
+              - subscript [ref=e100]: mkt
+              - text: (K
+              - subscript [ref=e101]: i
+              - text: ") )², x = {κ, θ, σ, ρ}"
+            - generic [ref=e102]: v0 is pinned to the squared ATM implied variance — on a single maturity, v0 and θ are nearly degenerate. Each residual needs a full CF price plus a Newton IV inversion, so one SSE evaluation costs ~10⁴ CF evaluations. Calibration is where an engine lives or dies.
+          - figure [ref=e103]:
+            - generic [ref=e104]: (JᵀJ + λ·diag(JᵀJ)) δ = −Jᵀr
+            - generic [ref=e105]: "Levenberg–Marquardt: Gauss–Newton plus a trust-region dial λ. Small λ = fast quadratic convergence near the optimum; large λ = cautious gradient descent when the linearization lies. Accept a step only if SSE decreases, else inflate λ."
+          - complementary [ref=e106]:
+            - generic [ref=e107]: Why this is the expert test
+            - generic [ref=e108]: "Every layer must be right at once: a wrong CF sign corrupts the smile, a biased regression corrupts the American price, a brittle LM stalls in a local minimum. And every layer has an independent benchmark — parity, CRR trees, recovered parameters — so the numbers themselves prove the engineering."
+          - heading "3 · Implementation — the library" [level=2] [ref=e109]
+          - paragraph [ref=e110]:
+            - text: Full sources live in
+            - code [ref=e111]: cpp/15-expert-pricing-library/
+            - text: "— build with cmake -B build -DCMAKE_BUILD_TYPE=Release and run capstone_demo / ctest. The three headers below are the library: heston.hpp (pricing), lsmc.hpp (early exercise), calibrate.hpp (fitting)."
+          - heading "3.1 heston.hpp — characteristic function engine" [level=3] [ref=e112]
+          - figure "include/heston.hpp Copy code" [ref=e113]:
+            - generic [ref=e114]:
+              - generic [ref=e115]: include/heston.hpp
+              - generic [aria-hidden] [ref=e116]: ● ● ●
+              - button "Copy code" [ref=e117] [cursor=pointer]: Copy
+            - code [ref=e119]: "#pragma once // heston.hpp - Heston stochastic-volatility pricing engine (Unit 15) // CF of ln S_T via the numerically stable \"little trap\" formulation // (Albrecher, Mayer, Oosterlee & 't Hooft, 2007) + Gil-Pelaez inversion. #include <complex> #include <cmath> #include <vector> #include <algorithm> namespace cap { struct HestonParams { double v0; // instantaneous variance today double kappa; // variance mean-reversion speed double theta; // long-run variance double sigma; // vol-of-vol double rho; // spot/vol correlation }; using CX = std::complex<double>; constexpr double PI() { return 3.14159265358979323846; } // Risk-neutral characteristic function E[exp(iu ln S_T)] - little trap form. inline CX heston_cf(double u, double S0, double r, double q, double T, const HestonParams& p) { const CX iu(0.0, u); const CX b = p.kappa - p.rho * p.sigma * iu; // kappa - rho*sigma*iu const CX d = std::sqrt(b * b + p.sigma * p.sigma * (iu + u * u)); const CX g = (b - d) / (b + d); const CX c1 = (p.kappa * p.theta / (p.sigma * p.sigma)) * (b - d) * T; const CX c2 = -2.0 * (p.kappa * p.theta / (p.sigma * p.sigma)) * std::log((1.0 - g * std::exp(-d * T)) / (1.0 - g)); const CX D = (b - d) / (p.sigma * p.sigma) * (1.0 - std::exp(-d * T)) / (1.0 - g * std::exp(-d * T)); return std::exp((r - q) * iu * T + c1 + c2 + D * p.v0 + iu * std::log(S0)); } // Gil-Pelaez integral P_j in [0,1] via composite Simpson on [eps, umax]: // P_j = 1/2 + (1/pi) * Int_0^inf Re[ e^{-iu lnK} * phi_j(u) / (iu) ] du inline double gil_pelaez(double S0, double K, double r, double q, double T, const HestonParams& p, int which, int n_steps = 20000, double umax = 150.0) { const double lnK = std::log(K); const CX phi_mi = heston_cf(-1.0, S0, r, q, T, p); const double eps = 1e-10; const double h = (umax - eps) / n_steps; auto integrand = [&](double u) { CX phi = (which == 1) ? heston_cf(u - 1.0, S0, r, q, T, p) / phi_mi : heston_cf(u, S0, r, q, T, p); return (phi * std::exp(CX(0.0, -u * lnK)) / CX(0.0, u)).real(); }; double sum = integrand(eps) + integrand(umax); for (int i = 1; i < n_steps; ++i) sum += integrand(eps + i * h) * ((i % 2 == 1) ? 4.0 : 2.0); return 0.5 + sum * h / 3.0 / PI(); } // European call by Fourier inversion. inline double heston_call(double S0, double K, double r, double q, double T, const HestonParams& p, int n_steps = 20000) { const double P1 = gil_pelaez(S0, K, r, q, T, p, 1, n_steps); const double P2 = gil_pelaez(S0, K, r, q, T, p, 2, n_steps); return S0 * std::exp(-q * T) * P1 - K * std::exp(-r * T) * P2; } // Implied vol from a European call: Newton on vega, bisection if it strays. inline double implied_vol(double S0, double K, double r, double q, double T, double price) { const double disc = std::exp(-r * T), dq = std::exp(-q * T); const double F = S0 * dq / disc, sqT = std::sqrt(T); auto pf = [&](double v) { return disc * bs_call_fwd(F, K, v * sqT); }; auto vega = [&](double v) { if (v <= 1e-8) return 0.0; const double d1 = std::log(F / K) / (v * sqT) + 0.5 * v * sqT; return F * std::exp(-0.5 * d1 * d1) * sqT / std::sqrt(2.0 * PI()); }; double lo = 1e-6, hi = 5.0, v = 0.2; for (int it = 0; it < 60; ++it) { const double diff = pf(v) - price, g = vega(v); if (g < 1e-10) break; v -= diff / g; if (v <= lo || v >= hi) { // Newton strayed: finish by bisection for (int k = 0; k < 80; ++k) { const double mid = 0.5 * (lo + hi); if (pf(mid) > price) hi = mid; else lo = mid; } return 0.5 * (lo + hi); } } return v; } // ---- Black-Scholes helpers (same as Unit 02) for the IV inversion ---- inline double ncdf(double x) { return 0.5 * std::erfc(-x / std::sqrt(2.0)); } // Call price on the forward with total sd = sigma*sqrt(T). inline double bs_call_fwd(double F, double K, double sd) { if (sd <= 1e-12) return std::max(F - K, 0.0); const double d1 = std::log(F / K) / sd + 0.5 * sd; const double d2 = d1 - sd; return F * ncdf(d1) - K * ncdf(d2); } // European put by Fourier inversion (mirrors the call; parity-tested). inline double heston_put(double S0, double K, double r, double q, double T, const HestonParams& p, int n_steps = 20000) { // P = K e^{-rT} (1 - P2) - S0 e^{-qT} (1 - P1) const double lnK = std::log(K); const CX phi_mi = heston_cf(-1.0, S0, r, q, T, p); const double eps = 1e-10, umax = 150.0, h = (umax - eps) / n_steps; auto integrand = [&](double u, bool adj) { CX phi = adj ? heston_cf(u - 1.0, S0, r, q, T, p) / phi_mi : heston_cf(u, S0, r, q, T, p); return (phi * std::exp(CX(0.0, -u * lnK)) / CX(0.0, u)).real(); }; auto half_integral = [&](bool adj) { double sum = integrand(eps, adj) + integrand(umax, adj); for (int i = 1; i < n_steps; ++i) sum += integrand(eps + i * h, adj) * ((i % 2 == 1) ? 4.0 : 2.0); return sum * h / 3.0 / PI(); }; return K * std::exp(-r * T) * (0.5 - half_integral(false)) - S0 * std::exp(-q * T) * (0.5 - half_integral(true)); } } // namespace cap"
+          - heading "3.2 lsmc.hpp — Longstaff–Schwartz engine" [level=3] [ref=e120]
+          - figure "include/lsmc.hpp Copy code" [ref=e121]:
+            - generic [ref=e122]:
+              - generic [ref=e123]: include/lsmc.hpp
+              - generic [aria-hidden] [ref=e124]: ● ● ●
+              - button "Copy code" [ref=e125] [cursor=pointer]: Copy
+            - code [ref=e127]: "#pragma once // lsmc.hpp - Longstaff-Schwartz Least-Squares Monte Carlo (Unit 15) // Backward induction: at each exercise date, regress the discounted future // cashflows of ITM paths on {1, x, x^2} and exercise if intrinsic wins. // Reference: Longstaff & Schwartz (2001), RFS 14(1). #include <random> #include <vector> #include <cmath> #include <algorithm> namespace cap { struct LsmcResult { double price; double stderr; }; // Solve the 3x3 system A c = b by Gaussian elimination with partial pivoting. inline void solve3(double A[3][3], const double b[3], double c[3]) { double M[3][4]; for (int i = 0; i < 3; ++i) for (int j = 0; j < 4; ++j) M[i][j] = (j < 3) ? A[i][j] : b[i]; for (int col = 0; col < 3; ++col) { int piv = col; for (int i = col + 1; i < 3; ++i) if (std::abs(M[i][col]) > std::abs(M[piv][col])) piv = i; std::swap(M[col], M[piv]); const double d = M[col][col]; if (std::abs(d) < 1e-14) continue; for (int j = col; j < 4; ++j) M[col][j] /= d; for (int i = 0; i < 3; ++i) { if (i == col) continue; const double f = M[i][col]; for (int j = col; j < 4; ++j) M[i][j] -= f * M[col][j]; } } for (int i = 0; i < 3; ++i) c[i] = M[i][3]; } // American put via LSMC. Basis {1, x, x^2} on the moneyness x = S/K. inline LsmcResult american_put_lsmc(double S0, double K, double r, double sigma, double T, int n_steps, unsigned long long n_paths, unsigned long long seed) { std::mt19937_64 rng(seed); std::normal_distribution<double> z(0.0, 1.0); const double dt = T / n_steps, sqdt = std::sqrt(dt); const double drift = (r - 0.5 * sigma * sigma) * dt; // Full path store, one column per exercise date: S[t][i]. std::vector<std::vector<double>> S(n_steps + 1, std::vector<double>(n_paths)); for (auto& s : S[0]) s = S0; for (int t = 1; t <= n_steps; ++t) for (unsigned long long i = 0; i < n_paths; ++i) S[t][i] = S[t - 1][i] * std::exp(drift + sigma * sqdt * z(rng)); // State: undiscounted cashflow held on each path + its exercise index. std::vector<double> cf(n_paths, 0.0); std::vector<int> t_ex(n_paths, n_steps); for (unsigned long long i = 0; i < n_paths; ++i) cf[i] = std::max(K - S[n_steps][i], 0.0); for (int t = n_steps - 1; t >= 1; --t) { // Collect in-the-money path indices - regression on ITM only. std::vector<unsigned long long> itm; itm.reserve(n_paths / 4); for (unsigned long long i = 0; i < n_paths; ++i) if (K > S[t][i]) itm.push_back(i); if (itm.size() < 16) continue; // Normal equations of the OLS fit on {1, x, x^2}. double A[3][3] = {}, b[3] = {}; for (const auto idx : itm) { const double x = S[t][idx] / K; const double y = cf[idx] * std::exp(-r * (t_ex[idx] - t) * dt); const double w[3] = { 1.0, x, x * x }; for (int p = 0; p < 3; ++p) { b[p] += w[p] * y; for (int q = 0; q < 3; ++q) A[p][q] += w[p] * w[q]; } } double c[3]; solve3(A, b, c); for (const auto idx : itm) { const double x = S[t][idx] / K; const double cont = c[0] + c[1] * x + c[2] * x * x; const double intrinsic = K - S[t][idx]; if (intrinsic > cont && intrinsic > 0.0) { cf[idx] = intrinsic; t_ex[idx] = t; } } } // Discount each path's realized cashflow back to t = 0. double sum = 0.0, sum2 = 0.0; for (unsigned long long i = 0; i < n_paths; ++i) { const double v = cf[i] * std::exp(-r * t_ex[i] * dt); sum += v; sum2 += v * v; } const double mean = sum / n_paths; const double var = std::max(0.0, sum2 / n_paths - mean * mean); return { mean, std::sqrt(var / n_paths) }; } // CRR binomial American put - the validation benchmark (Unit 08). inline double american_put_crr(double S0, double K, double r, double sigma, double T, int n) { const double dt = T / n, u = std::exp(sigma * std::sqrt(dt)), d = 1.0 / u; const double p = (std::exp(r * dt) - d) / (u - d); const double disc = std::exp(-r * dt); std::vector<double> v(n + 1); for (int i = 0; i <= n; ++i) v[i] = std::max(K - S0 * std::pow(u, n - i) * std::pow(d, i), 0.0); for (int t = n - 1; t >= 0; --t) for (int i = 0; i <= t; ++i) { const double s = S0 * std::pow(u, t - i) * std::pow(d, i); v[i] = std::max(disc * (p * v[i] + (1.0 - p) * v[i + 1]), K - s); } return v[0]; } } // namespace cap"
+          - heading "3.3 calibrate.hpp — Levenberg–Marquardt engine" [level=3] [ref=e128]
+          - figure "include/calibrate.hpp Copy code" [ref=e129]:
+            - generic [ref=e130]:
+              - generic [ref=e131]: include/calibrate.hpp
+              - generic [aria-hidden] [ref=e132]: ● ● ●
+              - button "Copy code" [ref=e133] [cursor=pointer]: Copy
+            - code [ref=e135]: "#pragma once // calibrate.hpp - Levenberg-Marquardt calibration of Heston to a smile // Objective: SSE(x) = sum_i ( iv_model(K_i; x) - iv_market(K_i) )^2 // over x = {kappa, theta, sigma, rho}; v0 pinned to the ATM variance. // LM step: (J^T J + lambda*diag(J^T J)) delta = -J^T r, numerical Jacobian. #include \"heston.hpp\" #include <vector> #include <cmath> #include <algorithm> namespace cap { struct MarketQuote { double K; double iv; }; // Model implied vols for one maturity: CF price -> Newton IV inversion. inline std::vector<double> model_ivs(double S0, double r, double q, double T, const HestonParams& p, const std::vector<MarketQuote>& mkt, int n_quad = 6000) { std::vector<double> ivs(mkt.size()); for (int i = 0; i < static_cast<int>(mkt.size()); ++i) { const double price = heston_call(S0, mkt[i].K, r, q, T, p, n_quad); ivs[i] = implied_vol(S0, mkt[i].K, r, q, T, price); } return ivs; } struct CalibResult { HestonParams params; double sse; int iterations; std::vector<double> sse_trace; }; // Keep parameters in a physically sane box during the descent. inline void clip_params(HestonParams& p) { p.kappa = std::min(std::max(p.kappa, 0.05), 12.0); p.theta = std::min(std::max(p.theta, 1e-4), 1.0); p.sigma = std::min(std::max(p.sigma, 0.01), 4.0); p.rho = std::min(std::max(p.rho, -0.995), 0.995); } inline double sse_of(double S0, double r, double q, double T, const HestonParams& p, const std::vector<MarketQuote>& mkt, const std::vector<double>& target, int n_quad) { const auto ivs = model_ivs(S0, r, q, T, p, mkt, n_quad); double sse = 0.0; for (size_t i = 0; i < ivs.size(); ++i) sse += (ivs[i]-target[i])*(ivs[i]-target[i]); return sse; } // Levenberg-Marquardt descent on the smile. start.v0 is held fixed. inline CalibResult calibrate_heston(double S0, double r, double q, double T, const std::vector<MarketQuote>& mkt, const std::vector<double>& target_iv, HestonParams start, int max_iter = 60, int n_quad = 6000) { auto getp = [](const HestonParams& p, int k) { return k == 0 ? p.kappa : k == 1 ? p.theta : k == 2 ? p.sigma : p.rho; }; auto setp = [](HestonParams& p, int k, double v) { if (k == 0) p.kappa = v; else if (k == 1) p.theta = v; else if (k == 2) p.sigma = v; else p.rho = v; }; HestonParams cur = start; clip_params(cur); CalibResult out; out.sse = sse_of(S0, r, q, T, cur, mkt, target_iv, n_quad); out.params = cur; out.iterations = 0; out.sse_trace.push_back(out.sse); const int m = static_cast<int>(mkt.size()); const double h = 1e-4; // central-difference step double lambda = 1e-3; for (int iter = 0; iter < max_iter && out.sse > 1e-12; ++iter) { double J[64][4] = {}, res[64] = {}; { // residuals at the current point const auto ivs = model_ivs(S0, r, q, T, cur, mkt, n_quad); for (int i = 0; i < m; ++i) res[i] = ivs[i] - target_iv[i]; } for (int k = 0; k < 4; ++k) { // central differences HestonParams pp = cur, pm = cur; setp(pp, k, getp(cur, k) + h); setp(pm, k, getp(cur, k) - h); clip_params(pp); clip_params(pm); const auto ivp = model_ivs(S0, r, q, T, pp, mkt, n_quad); const auto ivm = model_ivs(S0, r, q, T, pm, mkt, n_quad); const double span = getp(pp, k) - getp(pm, k); for (int i = 0; i < m; ++i) J[i][k] = span > 1e-12 ? (ivp[i] - ivm[i]) / span : 0.0; } // Normal equations with LM damping: (J^T J + L) delta = -J^T r. double A[4][5] = {}, g[4] = {}; for (int i = 0; i < m; ++i) for (int a = 0; a < 4; ++a) { g[a] += J[i][a] * res[i]; for (int b = 0; b < 4; ++b) A[a][b] += J[i][a] * J[i][b]; } for (int a = 0; a < 4; ++a) A[a][a] += lambda * std::max(A[a][a], 1e-10); for (int a = 0; a < 4; ++a) A[a][4] = -g[a]; // Gaussian elimination with partial pivoting on the 4x5 system. for (int col = 0; col < 4; ++col) { int piv = col; for (int i = col + 1; i < 4; ++i) if (std::abs(A[i][col]) > std::abs(A[piv][col])) piv = i; std::swap(A[col], A[piv]); const double d = A[col][col]; if (std::abs(d) < 1e-14) continue; for (int j = col; j < 5; ++j) A[col][j] /= d; for (int i = 0; i < 4; ++i) { if (i == col) continue; const double f = A[i][col]; for (int j = col; j < 5; ++j) A[i][j] -= f * A[col][j]; } } double delta[4]; for (int a = 0; a < 4; ++a) delta[a] = A[a][4]; // Trust-region step: accept only if SSE improves. HestonParams trial = cur; for (int a = 0; a < 4; ++a) setp(trial, a, getp(cur, a) + delta[a]); clip_params(trial); const double sse_trial = sse_of(S0, r, q, T, trial, mkt, target_iv, n_quad); out.iterations = iter + 1; if (sse_trial < out.sse) { cur = trial; out.sse = sse_trial; out.params = cur; out.sse_trace.push_back(sse_trial); lambda = std::max(lambda / 5.0, 1e-9); // loosen the trust region } else { lambda = std::min(lambda * 10.0, 1e9); // tighten it } } return out; } } // namespace cap"
+          - heading "4 · Visualization — run the engine in your browser" [level=2] [ref=e136]
+          - paragraph [ref=e137]: The algorithms below are a faithful JavaScript port of the C++ library — same CF, same Simpson rule, same LSMC regression, same Levenberg–Marquardt. Sliders feed the real pricing code; nothing is pre-baked.
+          - generic [ref=e138]:
+            - generic [ref=e139]:
+              - heading "▶ 4.1 Live calibration lab" [level=3] [ref=e140]
+              - text: Heston CF · Gil-Pelaez · LM
+            - 'generic "Volatility smile: market quotes versus Heston model" [ref=e141]'
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - generic [ref=e144]: kappa (κ)
+                - slider "kappa (κ)" [ref=e145] [cursor=pointer]: "3"
+                - generic [ref=e146]: "3.00"
+              - generic [ref=e147]:
+                - generic [ref=e148]: theta (θ)
+                - slider "theta (θ)" [ref=e149] [cursor=pointer]: "0.1"
+                - generic [ref=e150]: "0.100"
+              - generic [ref=e151]:
+                - generic [ref=e152]: sigma (σ)
+                - slider "sigma (σ)" [ref=e153] [cursor=pointer]: "1"
+                - generic [ref=e154]: "1.00"
+              - generic [ref=e155]:
+                - generic [ref=e156]: rho (ρ)
+                - slider "rho (ρ)" [ref=e157] [cursor=pointer]: "0"
+                - generic [ref=e158]: "0.00"
+              - generic [ref=e159]: SSE = NaN
+              - button "Fit with Levenberg–Marquardt" [ref=e160] [cursor=pointer]
+            - paragraph [ref=e161]: The amber dots are a synthetic “market” generated from the true parameters plus 15 vol bp of noise. Drag the sliders to see the model smile miss the market, then press Fit and watch Levenberg–Marquardt walk the parameters home. v₀ is pinned to the ATM variance — exactly as in the C++ library.
+            - paragraph
+            - generic "Levenberg-Marquardt convergence trace" [ref=e162]
+          - generic [ref=e163]:
+            - generic [ref=e164]:
+              - heading "▶ 4.2 Longstaff–Schwartz exercise boundary" [level=3] [ref=e165]
+              - text: 1500 paths · 24 exercise dates · quadratic basis
+            - generic "Simulated paths and estimated exercise boundary" [ref=e166]
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [ref=e169]: volatility
+                - slider "volatility" [ref=e170] [cursor=pointer]: "0.2"
+                - generic [ref=e171]: 20%
+              - generic [ref=e172]:
+                - generic [ref=e173]: strike K
+                - slider "strike K" [ref=e174] [cursor=pointer]: "100"
+                - generic [ref=e175]: "100"
+              - button "Re-simulate (new seed)" [ref=e176] [cursor=pointer]
+            - paragraph [ref=e177]: LSMC American = 7.4349 ± 0.2151 (MC SE) · European = 7.4371 · early-exercise premium = -0.0022 · CRR tree (1000 steps) = 7.1097 · LSMC error vs CRR = 0.3252
+            - paragraph [ref=e178]: "Gray lines are simulated GBM paths; the amber curve is the estimated exercise boundary — the largest spot where exercising beats the regression-fitted continuation. Increase volatility and watch the boundary sag away from the strike: more vol = more option value in waiting. The CRR binomial tree is the independent referee."
+          - heading "5 · Exercises" [level=2] [ref=e179]
+          - generic [ref=e180]:
+            - generic [ref=e181]: E1Show that as σ → 0 the Heston characteristic function reduces to the GBM one, where the variance follows its deterministic path v(T) = θ + (v₀ − θ)e⁻κᵀ.
+            - group [ref=e182]:
+              - generic "Hint & solution" [ref=e183] [cursor=pointer]
+          - generic [ref=e184]:
+            - generic [ref=e185]: E2In LSMC, why must the regression use in-the-money paths only? Predict what goes wrong with all paths, then verify by reasoning about OTM spots near the boundary in demo 4.2.
+            - group [ref=e186]:
+              - generic "Hint & solution" [ref=e187] [cursor=pointer]
+          - generic [ref=e188]:
+            - generic [ref=e189]: E3Set the sliders to κθ < σ²/2 (violating Feller). The CF engine still returns prices — so why do people insist on the Feller condition?
+            - group [ref=e190]:
+              - generic "Hint & solution" [ref=e191] [cursor=pointer]
+          - generic [ref=e192]:
+            - generic [ref=e193]: E4Prove that as λ → ∞ the LM step becomes gradient descent with step size 1/λ, and explain why Marquardt scales the damping by diag(JᵀJ).
+            - group [ref=e194]:
+              - generic "Hint & solution" [ref=e195] [cursor=pointer]
+          - generic [ref=e196]:
+            - generic [ref=e197]: E5Estimate the cost of one LM iteration for the 7-quote smile and compare with pricing the same quotes by 10⁵-path Monte Carlo per parameter set.
+            - group [ref=e198]:
+              - generic "Hint & solution" [ref=e199] [cursor=pointer]
+          - heading "6 · References" [level=2] [ref=e200]
+          - generic [ref=e201]:
+            - link "Heston (1993) — Closed-Form Solution for Options with Stochastic Volatility The original RFS paper; the P1/P2 Fourier form." [ref=e202] [cursor=pointer]:
+              - /url: https://doi.org/10.1093/rfs/6.2.327
+              - generic [ref=e203]: Heston (1993) — Closed-Form Solution for Options with Stochastic Volatility
+              - generic [ref=e204]: The original RFS paper; the P1/P2 Fourier form.
+              - generic [aria-hidden] [ref=e205]: ↗
+            - link "Albrecher et al. (2007) — The Little Heston Trap The branch-cut-free CF formulation used in this unit." [ref=e206] [cursor=pointer]:
+              - /url: https://perswww.kuleuven.be/~u0009713/HestonTrap.pdf
+              - generic [ref=e207]: Albrecher et al. (2007) — The Little Heston Trap
+              - generic [ref=e208]: The branch-cut-free CF formulation used in this unit.
+              - generic [aria-hidden] [ref=e209]: ↗
+            - 'link "Longstaff & Schwartz (2001) — Valuing American Options by Simulation The LSMC paper: regression-based optimal stopping." [ref=e210] [cursor=pointer]':
+              - /url: https://doi.org/10.1093/rfs/14.1.113
+              - generic [ref=e211]: Longstaff & Schwartz (2001) — Valuing American Options by Simulation
+              - generic [ref=e212]: "The LSMC paper: regression-based optimal stopping."
+              - generic [aria-hidden] [ref=e213]: ↗
+            - link "Gatheral — The Volatility Surface Smile dynamics, Heston behavior, calibration practice." [ref=e214] [cursor=pointer]:
+              - /url: https://www.wiley.com/en-us/The+Volatility+Surface%3A+A+Practitioner%27s+Guide-p-9780471792507
+              - generic [ref=e215]: Gatheral — The Volatility Surface
+              - generic [ref=e216]: Smile dynamics, Heston behavior, calibration practice.
+              - generic [aria-hidden] [ref=e217]: ↗
+            - link "Glasserman — Monte Carlo Methods in Financial Engineering, ch. 8–10 LSMC in depth; the architecture this capstone mirrors." [ref=e218] [cursor=pointer]:
+              - /url: https://link.springer.com/book/10.1007/978-0-387-21617-1
+              - generic [ref=e219]: Glasserman — Monte Carlo Methods in Financial Engineering, ch. 8–10
+              - generic [ref=e220]: LSMC in depth; the architecture this capstone mirrors.
+              - generic [aria-hidden] [ref=e221]: ↗
+            - link "Madsen, Nielsen & Tingleff — Methods for Non-Linear Least Squares Problems The Levenberg–Marquardt derivation and trust-region logic." [ref=e222] [cursor=pointer]:
+              - /url: http://www2.imm.dtu.dk/pubdb/edoc/imm3215.pdf
+              - generic [ref=e223]: Madsen, Nielsen & Tingleff — Methods for Non-Linear Least Squares Problems
+              - generic [ref=e224]: The Levenberg–Marquardt derivation and trust-region logic.
+              - generic [aria-hidden] [ref=e225]: ↗
+      - complementary [ref=e226]:
+        - generic [ref=e227]:
+          - heading "Track progress" [level=4] [ref=e228]
+          - button "Mark unit complete" [ref=e229] [cursor=pointer]
+          - paragraph [ref=e230]: ≈ 240 min · Level 3 of 3
+          - generic [ref=e231]:
+            - generic [ref=e232]: Finance
+            - generic [ref=e233]: AI
+        - generic [ref=e234]:
+          - heading "Interactive demo" [level=4] [ref=e235]
+          - paragraph [ref=e236]: Live smile calibration (LM) + LSMC exercise boundary explorer
+  - contentinfo [ref=e237]:
+    - generic [ref=e238]:
+      - paragraph [ref=e239]:
+        - strong [ref=e240]: SciCompC++
+        - text: — Scientific Computing in C++, learned by building. 15 projects · 8 stages · Quant Finance & AI applications.
+      - paragraph [ref=e241]: Built as a zero-dependency static site · works offline · course content references MIT 18.330/18.335J/18.336, Stanford CME 206, CMU 15-418, Trefethen & Bau, and Numerical Recipes.
